@@ -42,17 +42,30 @@ const useStyles = makeStyles((theme: Theme) =>
     control: {
       padding: theme.spacing(1),
     },
+    serverTime: {
+      textAlign: 'center',
+    },
+    amCharts: {
+      textAlign: 'center',
+    },
   }),
 );
 
 // TODO support login / auth capability and account view to see current Kasa credentials or change them
 export default function Dashboard() {
+  const [currentTime, setCurrentTime] = React.useState(0);
   const [autoRefresh, setAutoRefresh] = React.useState(false)
   const [refreshInterval, setRefreshInterval] = React.useState('60')
   const [devicesLikeInputValue, setDevicesLikeInputValue] = React.useState('Miner')
   const [devicesLike, setDevicesLike] = React.useState('Miner')
   const [spacing] = React.useState<GridSpacing>(1);
   const classes = useStyles();
+
+  React.useEffect(() => {
+    fetch('/api/time').then(res => res.json()).then(data => {
+      setCurrentTime(data.time);
+    });
+  }, []);
 
   const handleRefreshChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAutoRefresh(event.target.checked);
@@ -126,6 +139,12 @@ export default function Dashboard() {
           </Paper>
         </Grid>
       </Grid>
+      <p className={classes.serverTime}>The current time is {currentTime}.</p>
+      <p className={classes.amCharts}>
+        <a href="https://www.amcharts.com/docs/v4/" target="_blank" rel="noreferrer">
+          Charts are provided by amCharts 4
+        </a>
+      </p>
     </div>
   );
 }

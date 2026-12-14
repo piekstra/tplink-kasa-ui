@@ -14,7 +14,7 @@ class TPLinkService:
             tplink_kasa_config.username, 
             tplink_kasa_config.password, 
             tplink_cloud_api_host=tplink_kasa_config.api_url,
-            cache_devices=False,
+            cache_devices=True,
             prefetch=False,
             verbose=True
         )
